@@ -18,17 +18,17 @@ Teclea ```help``` y verás.
 ## 🐤 Primeros pasos
 ### Mostrar por la salida estándar
 
-Ejecuta en la terminal `echo "Hola mundo!"`
+Ejecuta en la terminal `echo Hola mundo!`
 
 Ejecuta `echo %USERNAME%`
 
 ### Redirige la salida (Operador '>')
 
-Ejecuta `echo "Hola %USERNAME%" > salida.txt`
+Ejecuta `echo "ola %USERNAME% > salida.txt`
 
 ### Revisa el contenido de un fichero
 
-Ejecuta `type <fichero.txt>`
+Ejecuta `type salida.txt`
 
 ## 🧭 Navegación
 
@@ -66,7 +66,7 @@ Entra en C3 (ya tú sabes) y haz una **copia** de seguridad de salida.txt: ```co
 
 ### Mueve ficheros
 
-Dentro de C3 crea una carpeta BACKUP (ya tú sabes) y **mueve** el fichero con extensión bck a ese directorio: ```mv ..\salida.txt.bck .```
+Dentro de C3 crea una carpeta BACKUP (ya tú sabes) y **mueve** el fichero con extensión bck a ese directorio: ```move ..\salida.txt.bck .```
 
 ### Reto
 Borra el directorio C3. ¿Puedes?
@@ -87,7 +87,7 @@ Borra de un solo comando el directorio Proyecto.
 
 ## 🥇 Pro
 
-Arranca un programa: ```start openoffice```
+Arranca un programa: ```start libreoffice```
 
 Crea un fichero odf usando openoffice y guárdalo como "mis_notas.odf". Cierra openoffice con ratón o `Alt + F4`.
 
@@ -99,10 +99,110 @@ Crea tres ficheros con extensión txt usando echo (ya tú sabes) y usa un comand
 
 ## 🪄 Máster
 
-Descarga un fichero: `curl <url_fichero>`
+Descarga un fichero: comando `curl`
 
-Descromprime un fichero: `tar -xf <fichero.zip>`
+Descromprime un fichero: comando `tar -xf`
 
 **Agradecimientos a Aida y Javier**
 
+
+# Preparando entorno portable MySQL
+
+## 🏗️ Creación del entorno
+- [ ] Conecta tu USB stick y averigua la unidad asignada. 
+
+- [ ] Abre una terminal con Win+R teclea `cmd` e Intro. A partir de este punto, todos los pasos deben ser ejecutados en consola.
+
+- [ ] Sitúate en la raíz de tu USB. 
+
+- [ ] Crea una carpeta "MiEntornoPortable" y accede al directorio.
+
+- [ ] Crea una carpeta "MiMySQLPortable" y accede al directorio.
+
+## ⏬ Descarga MySQL Comunity Edition
+
+<img width="1126" height="84" alt="image" src="https://github.com/user-attachments/assets/f7265780-78f5-4c57-9293-3a45b9b5875b" />
+
+- [ ] Descarga la versión 'no-install' de MySQL(c) de esta URL "https://dev.mysql.com/get/Downloads/MySQL-26.10/mysql-26.10.0.1-winx64.zip"
+
+      Tip: 'Crtl + Shift + V' para pegar texto en una terminal.
+      
+- [ ] Descomprime el zip.
+
+## 👩‍🔧 Configuración de MySQL
+Se usa una versión 'no-install' por lo que es necesario hacer la configuración a mano. En caso de usar el instalador, el asistente solicita los datos de configuración.
+
+⚠️ La versión 'no-install' **no** instala el SGBD como servicio autoarrancable. Esto quiere decir que es necesario saber como 'levantar' el servicio manualmente cada vez que sea necesario usarlo. 
+
+### Generación del fichero my.ini
+- [ ] Abre el notepad desde consola.
+      
+- [ ]  Añade la siguiente información **adaptando los valores de basedir y datadir indicando el directorio donde hayas descomprimido el zip** y guarda el fichero como 'my.ini' dentro de la carpeta 'MiMySQLPortable':
+
+```[text]
+[mysqld]
+
+# Directorio de instalación
+basedir=C:/MySQL
+
+# Directorio de datos
+datadir=C:/MySQL/data
+
+# Puerto de escucha
+port=3306
+
+# Solo aceptar conexiones desde este ordenador
+bind-address=127.0.0.1
+
+# Codificación predeterminada
+character-set-server=utf8mb4
+collation-server=utf8mb4_0900_ai_c #utf8mb4_es_0900_ai_ci
+
+# Registro de errores
+log-error=C:/MySQL/logs/mysql-error.log
+
+# Número máximo de conexiones
+max_connections=20
+
+# Motor de almacenamiento
+default-storage-engine=InnoDB
+
+[client]
+
+port=3306
+default-character-set=utf8mb4
+```
+
+### Secciones
+* [ mysqld ]: sección de configuración del servicio
+* [ client ]: sección para definir configuración de programas cliente como mysqldump, mysql, mysqladmin, ...
+
+## 🏛️ Inicializa el SGBD
+- [ ] Sitúate en el directorio "bin" dentro de "MySQLPortable" y **adapta** el comando siguiente para crear un usuario **root**. Debes indicar la ruta al fichero my.ini en el parámetro --defaults-file. 
+`mysqld.exe --defaults-file=C:\MySQL\my.ini --initialize --console` 
+
+- [ ] ⚠️⚠️⚠️ Custodia la contraseña que se muestra por pantalla ⚠️⚠️⚠️
+
+## 🏎️ Arrancando el servicio del SGBD
+
+- [ ] Arranca el servicio: `mysqld.exe --defaults-file=C:\MySQL\my.ini --console`
+
+## 🔌 Conecta un cliente al SGBD
+
+- [ ] Sin cerrar la ventana anterior, abre una nueva solapa y ejecuta el **cliente de línea de comandos** recordando **adaptar la ruta a --defaults-file a tu configuración**: `mysql.exe --defaults-file=C:\MySQL\my.ini -u root -p`
+      
+- [ ] El prompt cambia a `mysql>` y podrás ejecutar tu primera sentencia sql: `select version()` y/o `show databases;`
+
+## 🚪 Parando el servicio del SGBD
+      
+- [ ] Ejecuta el siguiente comando adaptando **--defaults-file**: `mysqladmin --defaults-file=C:\MySQL\my.ini -u root -p shutdown`
+
+## ⭐ Recuerda
+* Custodia la clave de root. 
+* Cómo arrancar el servicio.
+* Cómo conectar el cliente.
+* Cómo salir del cliente.
+* Cómo parar el servicio. 
+
+ 
 
