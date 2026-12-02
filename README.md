@@ -26,6 +26,10 @@ Ejecuta `echo %USERNAME%`
 
 Ejecuta `echo "Hola %USERNAME%" > salida.txt`
 
+### Revisa el contenido de un fichero
+
+Ejecuta `type <fichero.txt>`
+
 ## 🧭 Navegación
 
 El prompt indica el directorio en el que estás.
@@ -50,15 +54,15 @@ Vuelve al directorio anterior: ```cd ..```
 ### Borra carpetas
 Borra C2: ```rmdir C2```
 
-Verifica el borrado listando los archivos del directorio. 
+Verifica el borrado listando los archivos del directorio (ya tú sabes).
 
 ## 🗃️ Manipulación de ficheros
 
 ### Copia ficheros
 
-Copia salida.txt a C3: ```cp ..\salida.txt C3\.```
+Copia salida.txt a C3: ```copy ..\salida.txt C3\.```
 
-Entra en C3 (ya tú sabes) y haz una **copia** de seguridad de salida.txt: ```cp salida.txt salida.txt.bck```
+Entra en C3 (ya tú sabes) y haz una **copia** de seguridad de salida.txt: ```copy salida.txt salida.txt.bck```
 
 ### Mueve ficheros
 
@@ -77,7 +81,7 @@ Muestra el árbol de directorios de Proyecto.
 
 Muestra el árbol de directorios junto con los ficheros que contiene cada uno.
 
-Copia la carpeta Proyecto quedando como Proyecto-copia.
+Copia la carpeta "Proyecto" quedando como "Proyecto-copia".
 
 Borra de un solo comando el directorio Proyecto. 
 
@@ -93,10 +97,12 @@ Crea tres ficheros con extensión txt usando echo (ya tú sabes) y usa un comand
 
 *You've come far kid. Congrats!* 
 
+## 🪄 Máster
 
+Descarga un fichero: `curl <url_fichero>`
 
+Descromprime un fichero: `tar -xf <fichero.zip>`
 
-
-
+**Agradecimientos a Aida y Javier**
 
 
