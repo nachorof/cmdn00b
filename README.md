@@ -6,13 +6,13 @@ Guía de comandos básicos en CMD.
 
 
 ## 🚀 En marcha ...
-Entra en CMD (Pulsa teclas WIN+R y escribe ```cmd``` e Intro)
+Abre una terminal (Teclea WIN+R y escribe ```cmd``` e Intro)
 
 Debes ver algo como esto:
 
 <img width="704" height="354" alt="image" src="https://github.com/user-attachments/assets/b7d51c10-a4cf-4982-81ed-ebb8513d6889" />
 
-Teclea ```help``` y verás. 
+Teclea ```help``` para obtener un listado de comandos. 
 
 
 ## 🐤 Primeros pasos
@@ -24,7 +24,7 @@ Ejecuta `echo %USERNAME%`
 
 ### Redirige la salida (Operador '>')
 
-Ejecuta `echo "ola %USERNAME% > salida.txt`
+Ejecuta `echo hola %USERNAME% > salida.txt`
 
 ### Revisa el contenido de un fichero
 
@@ -40,16 +40,14 @@ Ejecuta: ```dir```
 
 ### Crea carpetas
 
-Crea una: ```mkdir Proyecto```
+Crea un directorio: ```mkdir Proyecto```
 
-Crea múltiples: ```mkdir C1,C2,C3,C4,C5```
-
-¿Eres más rápido con el ratón? Lo dudo. Prueba a crear un directorio por cada uno de los compañeros de fila con su nombre. Voilà. 
+Crea múltiples directorios con un comando: ```mkdir C1, C2, C3, C4, C5``` 
 
 ### Navega por el sistema de archivos
 
-Entra en Proyectos: ```cd P``` **Pulsa tabulador para autocompletado!**
-Vuelve al directorio anterior: ```cd ..```
+Entra en el directorio Proyecto (usa el **tabulador** para **autocompletar**): ```cd Proyecto``` 
+Vuelve al directorio anterior: ```cd ..``` . Observa que `..` referencia al directorio padre. 
 
 ### Borra carpetas
 Borra C2: ```rmdir C2```
@@ -60,38 +58,40 @@ Verifica el borrado listando los archivos del directorio (ya tú sabes).
 
 ### Copia ficheros
 
-Copia salida.txt a C3: ```copy ..\salida.txt C3\.```
+Copia salida.txt a C3: ```copy salida.txt C3\```
 
 Entra en C3 (ya tú sabes) y haz una **copia** de seguridad de salida.txt: ```copy salida.txt salida.txt.bck```
 
 ### Mueve ficheros
 
-Dentro de C3 crea una carpeta BACKUP (ya tú sabes) y **mueve** el fichero con extensión bck a ese directorio: ```move ..\salida.txt.bck .```
+Dentro de C3 crea una carpeta BACKUP (ya tú sabes) y **mueve** el fichero con extensión bck a ese directorio: ```move salida.txt.bck BACKUP\```
 
 ### Reto
 Borra el directorio C3. ¿Puedes?
 
-Echa un 👀 a la ayuda: ```help rmdir```
+Echa un 👀 a la ayuda: ```help rmdir``` o también: ```rmdir \?```
 
 ## 🍄 Level up
 
 *Quien quiera peces que use help*
 
-Muestra el árbol de directorios de Proyecto.
+Muestra el árbol de directorios de Proyecto (comando ```tree```).
 
-Muestra el árbol de directorios junto con los ficheros que contiene cada uno.
+Muestra el árbol de directorios junto con los ficheros que contiene cada uno (comando ```tree``` con parámetro).
 
-Copia la carpeta "Proyecto" quedando como "Proyecto-copia".
+Copia la carpeta "Proyecto" quedando como "Proyecto-copia" (comando ```xcopy```).
 
-Borra de un solo comando el directorio Proyecto. 
+Borra de un solo comando el directorio Proyecto. (comando ```rmdir \S Proyecto``` desde fuera del directorio "Proyecto")
 
 ## 🥇 Pro
 
-Arranca un programa: ```start libreoffice```
+Arranca un programa: ```start libreoffice``` o ```start notepad```
 
 Crea un fichero odf usando openoffice y guárdalo como "mis_notas.odf". Cierra openoffice con ratón o `Alt + F4`.
 
 Navega en la terminal hasta la carpeta donde hayas guardado tus notas y abre ese fichero: ```start mis_notas.odf```
+
+Crea un fichero txt con notepad. Muestra su contenido en la terminal: ```type fichero.txt```
 
 Crea tres ficheros con extensión txt usando echo (ya tú sabes) y usa un comando para borrar los tres: ```del *.txt```
 
@@ -111,23 +111,23 @@ Descromprime un fichero: comando `tar -xf`
 ## 🏗️ Creación del entorno
 - [ ] Conecta tu USB stick y averigua la unidad asignada. 
 
-- [ ] Abre una terminal con Win+R teclea `cmd` e Intro. A partir de este punto, todos los pasos deben ser ejecutados en consola.
+- [ ] Abre una terminal ( Win+R teclea `cmd` e Intro). A partir de este punto, todos los pasos deben ser ejecutados en consola.
 
-- [ ] Sitúate en la raíz de tu USB. 
+- [ ] Sitúate en la raíz de tu USB (en la terminal pon la letra y : e Intro, por ejemplo, ```e:```). 
 
 - [ ] Crea una carpeta "MiEntornoPortable" y accede al directorio.
 
-- [ ] Crea una carpeta "MiMySQLPortable" y accede al directorio.
+- [ ] Crea una carpeta "MySQLPortable" y accede al directorio.
 
-## ⏬ Descarga MySQL Comunity Edition
+## ⏬ Descarga MySQL Community Edition
 
 <img width="1126" height="84" alt="image" src="https://github.com/user-attachments/assets/f7265780-78f5-4c57-9293-3a45b9b5875b" />
 
-- [ ] Descarga la versión 'no-install' de MySQL(c) de esta URL "https://dev.mysql.com/get/Downloads/MySQL-26.10/mysql-26.10.0.1-winx64.zip"
+- [ ] Descarga la versión 'no-install' de MySQL de esta URL "https://dev.mysql.com/get/Downloads/MySQL-26.10/mysql-26.10.0.1-winx64.zip"
 
       Tip: 'Crtl + Shift + V' para pegar texto en una terminal.
       
-- [ ] Descomprime el zip.
+- [ ] Descomprime el zip (comando ```tar -xf fich.zip```).
 
 ## 👩‍🔧 Configuración de MySQL
 Se usa una versión 'no-install' por lo que es necesario hacer la configuración a mano. En caso de usar el instalador, el asistente solicita los datos de configuración.
@@ -137,7 +137,7 @@ Se usa una versión 'no-install' por lo que es necesario hacer la configuración
 ### Generación del fichero my.ini
 - [ ] Abre el notepad desde consola.
       
-- [ ]  Añade la siguiente información **adaptando los valores de basedir y datadir indicando el directorio donde hayas descomprimido el zip** y guarda el fichero como 'my.ini' dentro de la carpeta 'MiMySQLPortable':
+- [ ]  Añade la siguiente información y guarda el fichero como 'my.ini' dentro de la carpeta 'MiMySQLPortable':
 
 ```[text]
 [mysqld]
@@ -167,31 +167,29 @@ host=127.0.0.1
 * [ client ]: sección para definir configuración de programas cliente como mysqldump, mysql, mysqladmin, ...
 
 ## 🏛️ Inicializa el SGBD
-- [ ] Sitúate en el directorio "bin" dentro de "MySQLPortable" y **adapta** el comando siguiente para crear un usuario **root**. Debes indicar la ruta al fichero my.ini en el parámetro --defaults-file. 
-`mysqld.exe --defaults-file=C:\MySQL\my.ini --initialize --console` 
+- [ ] Sitúate en el "MySQLPortable". Ejecuta el siguiente comando para crear un usuario **root** y el directorio ```\data```.  
+`bin\mysqld.exe --defaults-file="my.ini" --initialize --console` 
 
 - [ ] ⚠️⚠️⚠️ Custodia la contraseña que se muestra por pantalla ⚠️⚠️⚠️
 
 ## 🏎️ Arrancando el servicio del SGBD
 
-- [ ] Arranca el servicio: `mysqld.exe --defaults-file=C:\MySQL\my.ini --console`
+- [ ] Arranca el servicio: `bin\mysqld.exe --defaults-file="my.ini" --console`
 
 ## 🔌 Conecta un cliente al SGBD
 
-- [ ] Sin cerrar la ventana anterior, abre una nueva solapa y ejecuta el **cliente de línea de comandos** recordando **adaptar la ruta a --defaults-file a tu configuración**: `mysql.exe --defaults-file=C:\MySQL\my.ini -u root -p`
+- [ ] Sin cerrar el proceso anterior, abre una nueva terminal (cmd) y ejecuta el **cliente de línea de comandos**: `bin\mysql.exe --defaults-file="my.ini" -u root -p`
       
-- [ ] El prompt cambia a `mysql>` y podrás ejecutar tu primera sentencia sql: `select version()` y/o `show databases;`
+- [ ] El prompt cambia a `mysql>` y podrás ejecutar tu primera sentencia sql: `select version();` y/o `show databases;`
 
 ## 🚪 Parando el servicio del SGBD
       
-- [ ] Ejecuta el siguiente comando adaptando **--defaults-file**: `mysqladmin --defaults-file=C:\MySQL\my.ini -u root -p shutdown`
+- [ ] Ejecuta el siguiente comando desde cmd dentro de "MySQLPortable": `bin\mysqladmin.exe --defaults-file="my.ini" -u root -p shutdown`
 
 ## ⭐ Recuerda
-* Custodia la clave de root. 
+* Custodia la clave de root.
+  * De lo contrario, deberás borrar el directorio `/data` dentro de "MySQLPortable" y volver a ejecutar el comando de inicialización. 
 * Cómo arrancar el servicio.
 * Cómo conectar el cliente.
 * Cómo salir del cliente.
 * Cómo parar el servicio. 
-
- 
-
