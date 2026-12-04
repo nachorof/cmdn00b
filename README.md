@@ -81,7 +81,7 @@ Muestra el árbol de directorios junto con los ficheros que contiene cada uno (c
 
 Copia la carpeta "Proyecto" quedando como "Proyecto-copia" (comando ```xcopy```).
 
-Borra de un solo comando el directorio Proyecto. (comando ```rmdir \S Proyecto``` desde fuera del directorio "Proyecto")
+Borra de un solo comando el directorio Proyecto. (comando ```rmdir /S Proyecto``` desde fuera del directorio "Proyecto")
 
 ## 🥇 Pro
 
@@ -137,7 +137,7 @@ Se usa una versión 'no-install' por lo que es necesario hacer la configuración
 ### Generación del fichero my.ini
 - [ ] Abre el notepad desde consola.
       
-- [ ]  Añade la siguiente información y guarda el fichero como 'my.ini' dentro de la carpeta 'MiMySQLPortable':
+- [ ]  Añade la siguiente información y guarda el fichero como 'my.ini' dentro de la carpeta 'MySQLPortable':
 
 ```[text]
 [mysqld]
