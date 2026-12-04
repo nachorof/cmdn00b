@@ -143,34 +143,23 @@ Se usa una versión 'no-install' por lo que es necesario hacer la configuración
 [mysqld]
 
 # Directorio de instalación
-basedir=C:/MySQL
+basedir=.
 
 # Directorio de datos
-datadir=C:/MySQL/data
+datadir=./data
 
-# Puerto de escucha
-port=3306
+# Puerto de escucha; Generalmente MySQL usa el 3306
+port=3307
 
 # Solo aceptar conexiones desde este ordenador
 bind-address=127.0.0.1
 
-# Codificación predeterminada
-character-set-server=utf8mb4
-collation-server=utf8mb4_0900_ai_c #utf8mb4_es_0900_ai_ci
-
-# Registro de errores
-log-error=C:/MySQL/logs/mysql-error.log
-
-# Número máximo de conexiones
-max_connections=20
-
-# Motor de almacenamiento
-default-storage-engine=InnoDB
+mysqlx=0
 
 [client]
 
-port=3306
-default-character-set=utf8mb4
+port=3307
+host=127.0.0.1
 ```
 
 ### Secciones
