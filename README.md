@@ -47,7 +47,7 @@ Crea múltiples directorios con un comando: ```mkdir C1, C2, C3, C4, C5```
 ### Navega por el sistema de archivos
 
 Entra en el directorio Proyecto (usa el **tabulador** para **autocompletar**): ```cd Proyecto``` 
-Vuelve al directorio anterior: ```cd ..``` . Observa que `..` referencia al directorio padre. 
+Vuelve al directorio anterior: ```cd ..``` . Observa que `..` referencia al directorio padre y `.` al directorio actual. 
 
 ### Borra carpetas
 Borra C2: ```rmdir C2```
@@ -127,7 +127,8 @@ Descromprime un fichero: comando `tar -xf`
 
       Tip: 'Crtl + Shift + V' para pegar texto en una terminal.
       
-- [ ] Descomprime el zip (comando ```tar -xf fich.zip```).
+- [ ] Descomprime el zip (comando ```tar -xf mysql*.zip```).
+- [ ] Renombra el directorio resultante: ```rename mysql* mysqlPortable```` 
 
 ## 👩‍🔧 Configuración de MySQL
 Se usa una versión 'no-install' por lo que es necesario hacer la configuración a mano. En caso de usar el instalador, el asistente solicita los datos de configuración.
@@ -182,11 +183,11 @@ host=127.0.0.1
       
 - [ ] El prompt cambia a `mysql>` y podrás ejecutar tu primera sentencia sql: `select version();` y/o `show databases;`
 
-## 🚪 Parando el servicio del SGBD
+## 🛑 Parando el servicio del SGBD
       
 - [ ] Ejecuta el siguiente comando desde cmd dentro de "MySQLPortable": `bin\mysqladmin.exe --defaults-file="my.ini" -u root -p shutdown`
 
-## ⭐ Recuerda
+## 🧠 Recuerda
 * Custodia la clave de root.
   * De lo contrario, deberás borrar el directorio `/data` dentro de "MySQLPortable" y volver a ejecutar el comando de inicialización. 
 * Cómo arrancar el servicio.
